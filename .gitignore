@@ -4,3 +4,7 @@ dist/
 coverage/
 *.local
 .DS_Store
+local.properties
+android/.gradle/
+android/build/
+android/app/build/
