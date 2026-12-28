@@ -1,5 +1,15 @@
-const cacheName = 'miaou-dash-v1';
-const staticAssets = ['/manifest.webmanifest', '/icon.svg'];
+const cacheName = 'miaou-dash-v2';
+const staticAssets = [
+  '/manifest.webmanifest',
+  '/logo.svg',
+  '/icons/icon-48.webp',
+  '/icons/icon-72.webp',
+  '/icons/icon-96.webp',
+  '/icons/icon-128.webp',
+  '/icons/icon-192.webp',
+  '/icons/icon-256.webp',
+  '/icons/icon-512.webp',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

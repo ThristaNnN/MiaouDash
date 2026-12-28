@@ -198,6 +198,7 @@ canvas:focus-visible {
   width: 96px;
   height: 96px;
   margin: -4px auto 8px;
+  border-radius: 22px;
   filter: drop-shadow(0 5px 0 rgb(37 50 75 / 15%));
   animation: float 2.2s ease-in-out infinite;
 }
