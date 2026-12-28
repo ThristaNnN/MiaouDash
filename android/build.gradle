@@ -24,6 +24,14 @@ allprojects {
     }
 }
 
+subprojects {
+    afterEvaluate {
+        if (extensions.findByName('android') != null) {
+            android.buildToolsVersion = '36.0.0'
+        }
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
