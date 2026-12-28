@@ -5,13 +5,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#ffd6a5" />
     <meta name="description" content="Miaou Dash, un petit jeu d’arcade avec un chat sur les toits." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Miaou Dash" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
     <title>Miaou Dash</title>
   </head>
   <body>
     <main id="app">
-      <h1>Miaou Dash</h1>
-      <p>Initialisation du prototype.</p>
+      <section id="game-shell" aria-label="Miaou Dash">
+        <canvas
+          id="game-canvas"
+          tabindex="0"
+          aria-label="Zone de jeu. Toucher pour sauter, maintenir pour planer et relâcher pour plonger."
+        >
+          Ton navigateur doit prendre en charge Canvas pour jouer à Miaou Dash.
+        </canvas>
+
+        <header id="hud" class="hud hidden">
+          <div class="hud-stat">
+            <span>SCORE</span>
+            <strong id="score-value">0</strong>
+            <small><span id="distance-value">0</span> m</small>
+          </div>
+          <div class="hud-actions">
+            <div class="fish-counter" aria-label="Poissons collectés">
+              <svg class="fish-icon" viewBox="0 0 32 24" aria-hidden="true">
+                <path d="M2 12 10 4v16zM10 12c0-7 14-7 19 0-5 7-19 7-19 0z" fill="#FFD166" stroke="#25324B" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="24" cy="10" r="1.5" fill="#25324B" />
+              </svg>
+              <strong id="fish-value">0</strong>
+            </div>
+            <button id="sound-hud" class="icon-button" type="button" aria-label="Couper le son">🔊</button>
+            <button id="pause-button" class="icon-button" type="button" aria-label="Mettre en pause">❚❚</button>
+          </div>
+        </header>
+
+        <div id="combo-badge" class="combo-badge hidden" aria-hidden="true">
+          COMBO <strong id="combo-value">x2</strong>
+        </div>
+
+        <div id="turbo-wrapper" class="turbo-wrapper hidden" aria-hidden="true">
+          <span id="turbo-label">TURBO MIAOU</span>
+          <div class="turbo-track"><div id="turbo-fill"></div></div>
+        </div>
+
+        <div id="tutorial" class="tutorial hidden" aria-hidden="true">
+          <span class="touch-dot"></span>
+          Touche · Maintiens · Relâche
+        </div>
+
+        <section id="start-screen" class="screen">
+          <div class="panel start-panel">
+            <img class="game-icon" src="/icon.svg" alt="" width="96" height="96" />
+            <p class="eyebrow">COURSE SUR LES TOITS</p>
+            <h1><span>MIAOU</span> DASH</h1>
+            <p class="tagline">Saute. Plane. Attrape les poissons.</p>
+            <button id="play-button" class="primary-button" type="button">Jouer</button>
+            <p class="best">Record <strong id="best-start">0</strong></p>
+            <div class="settings">
+              <button id="sound-toggle" class="secondary-button" type="button">Son : oui</button>
+              <button id="motion-toggle" class="secondary-button" type="button">Animations : oui</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="gameover-screen" class="screen hidden" aria-live="polite">
+          <div class="panel">
+            <p class="eyebrow">MOMO A TOUCHÉ UN OBSTACLE</p>
+            <h2>Encore un tour ?</h2>
+            <p id="record-message" class="record-message"></p>
+            <div class="score-grid">
+              <div><span>Score</span><strong id="final-score">0</strong></div>
+              <div><span>Distance</span><strong id="final-distance">0 m</strong></div>
+              <div><span>Poissons</span><strong id="final-fish">0</strong></div>
+            </div>
+            <button id="replay-button" class="primary-button" type="button">Rejouer</button>
+            <button id="gameover-home-button" class="secondary-button home-button" type="button">Accueil</button>
+          </div>
+        </section>
+
+        <section id="pause-screen" class="screen hidden">
+          <div class="panel compact-panel">
+            <p class="eyebrow">MOMO FAIT UNE SIESTE</p>
+            <h2>Pause</h2>
+            <button id="resume-button" class="primary-button" type="button">Reprendre</button>
+            <button id="pause-home-button" class="secondary-button home-button" type="button">Accueil</button>
+          </div>
+        </section>
+      </section>
     </main>
+    <noscript>Active JavaScript pour jouer à Miaou Dash.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

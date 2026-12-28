@@ -1,0 +1,20 @@
+{
+  "name": "Miaou Dash",
+  "short_name": "Miaou Dash",
+  "description": "Saute, plane et attrape les poissons avec Momo sur les toits.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffd6a5",
+  "theme_color": "#ffd6a5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

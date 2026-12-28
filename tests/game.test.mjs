@@ -134,3 +134,13 @@ test('la même graine produit le même parcours', () => {
   assert.deepEqual(first.snapshot.fishes, second.snapshot.fishes);
   assert.equal(first.snapshot.distance, second.snapshot.distance);
 });
+
+test('le redimensionnement portrait garde Momo sur le toit', () => {
+  const game = new GameEngine(123, viewport);
+  game.resize({ width: 390, height: 844 });
+  assert.equal(game.snapshot.cat.onGround, true);
+  assert.equal(
+    game.snapshot.cat.y + game.snapshot.cat.height / 2,
+    844 * 0.8,
+  );
+});

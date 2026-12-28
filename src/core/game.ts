@@ -78,7 +78,8 @@ const clamp = (value: number, minimum: number, maximum: number) =>
 const scaleFor = (viewport: Viewport) =>
   clamp(Math.min(viewport.width / 700, viewport.height / 400), 0.72, 1.25);
 
-const groundFor = (viewport: Viewport) => viewport.height * 0.78;
+export const groundFor = (viewport: Viewport) =>
+  viewport.height * (viewport.width < 600 && viewport.height > viewport.width ? 0.8 : 0.78);
 
 const createCat = (viewport: Viewport): CatState => {
   const scale = scaleFor(viewport);
