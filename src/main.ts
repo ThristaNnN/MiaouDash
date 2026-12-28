@@ -48,6 +48,7 @@ const turboWrapper = byId<HTMLElement>('turbo-wrapper');
 const turboFill = byId<HTMLElement>('turbo-fill');
 const turboLabel = byId<HTMLElement>('turbo-label');
 const tutorial = byId<HTMLElement>('tutorial');
+const tutorialLabel = byId<HTMLElement>('tutorial-label');
 const startScreen = byId<HTMLElement>('start-screen');
 const gameoverScreen = byId<HTMLElement>('gameover-screen');
 const pauseScreen = byId<HTMLElement>('pause-screen');
@@ -84,6 +85,7 @@ type ScreenName = 'start' | 'game' | 'gameover' | 'pause';
 let activeScreen: ScreenName = 'start';
 let paused = false;
 let tutorialTime = 0;
+let tutorialDiveAt: number | undefined;
 let activePointer: number | undefined;
 let keyboardHolding = false;
 let lastTime = performance.now();
@@ -118,9 +120,6 @@ const updateHud = (): void => {
   turboWrapper.classList.toggle('hidden', !turboVisible);
   turboWrapper.classList.toggle('active', turboActive);
   setText(turboLabel, turboActive ? `TURBO ${state.turboTime.toFixed(1)} s` : 'TURBO MIAOU');
-  if (state.fish > 0 && activeScreen === 'game') {
-    tutorial.classList.add('hidden');
-  }
 };
 
 const updateSettings = (): void => {
@@ -141,6 +140,9 @@ const unlockSound = (): void => {
 const handleEvents = (events: GameEvent[]): void => {
   renderer.handleEvents(events);
   for (const event of events) {
+    if (event.type === 'dive' && tutorialDiveAt === undefined) {
+      tutorialDiveAt = tutorialTime;
+    }
     sound.play(event.type);
   }
 };
@@ -151,6 +153,8 @@ const startGame = (): void => {
   renderer.clearEffects();
   paused = false;
   tutorialTime = 0;
+  tutorialDiveAt = undefined;
+  setText(tutorialLabel, 'Touche pour sauter');
   activePointer = undefined;
   keyboardHolding = false;
   showScreen('game');
@@ -198,6 +202,27 @@ const finishGame = (): void => {
   updateHud();
 };
 
+const updateTutorial = (): void => {
+  const state = engine.snapshot;
+  if (tutorialDiveAt !== undefined) {
+    tutorial.classList.toggle('hidden', tutorialTime - tutorialDiveAt >= 0.8);
+    return;
+  }
+  if (tutorialTime >= 8 || state.fish > 0) {
+    tutorial.classList.add('hidden');
+    return;
+  }
+
+  tutorial.classList.remove('hidden');
+  if (state.cat.gliding) {
+    setText(tutorialLabel, 'Relâche pour plonger');
+  } else if (!state.cat.onGround) {
+    setText(tutorialLabel, 'Maintiens pour planer');
+  } else {
+    setText(tutorialLabel, state.cat.holding ? 'Relâche puis touche' : 'Touche pour sauter');
+  }
+};
+
 const togglePause = (force?: boolean): void => {
   if (engine.snapshot.phase !== 'running' || activeScreen === 'start' || activeScreen === 'gameover') {
     return;
@@ -211,7 +236,7 @@ const togglePause = (force?: boolean): void => {
     showScreen('pause');
   } else {
     showScreen('game');
-    tutorial.classList.toggle('hidden', tutorialTime >= 5);
+    updateTutorial();
     lastTime = performance.now();
   }
 };
@@ -233,9 +258,7 @@ const frame = (timestamp: number): void => {
     handleEvents(engine.update(delta));
     if (engine.snapshot.phase === 'running' && activeScreen === 'game') {
       tutorialTime += delta;
-      if (tutorialTime >= 5) {
-        tutorial.classList.add('hidden');
-      }
+      updateTutorial();
     }
     if (engine.snapshot.phase === 'gameover' && activeScreen === 'game') {
       finishGame();

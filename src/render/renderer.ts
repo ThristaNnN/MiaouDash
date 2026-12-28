@@ -100,6 +100,15 @@ export class Renderer {
         this.spawnParticles(event.x, event.y, colors.yellow, 8, 95);
       } else if (event.type === 'jump') {
         this.spawnParticles(event.x - 12, event.y + 22, colors.cream, 5, 55);
+      } else if (event.type === 'nearMiss' && event.value) {
+        this.spawnParticles(event.x, event.y, colors.turquoise, 6, 75);
+        this.floatingTexts.push({
+          x: event.x,
+          y: event.y,
+          text: `FRÔLEMENT +${event.value}`,
+          life: 1,
+          color: colors.turquoise,
+        });
       } else if (event.type === 'combo' && event.value) {
         this.floatingTexts.push({
           x: event.x,

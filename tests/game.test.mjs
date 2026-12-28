@@ -139,8 +139,42 @@ test('le redimensionnement portrait garde Momo sur le toit', () => {
   const game = new GameEngine(123, viewport);
   game.resize({ width: 390, height: 844 });
   assert.equal(game.snapshot.cat.onGround, true);
+  assert.ok(game.snapshot.cat.width > 50);
   assert.equal(
     game.snapshot.cat.y + game.snapshot.cat.height / 2,
     844 * 0.8,
   );
+});
+
+test('seul un obstacle réellement frôlé donne un bonus', () => {
+  const createGame = (clearance) => {
+    const game = new GameEngine(123, viewport);
+    game.start();
+    game.snapshot.spawnIn = 999;
+    game.snapshot.fishSpawnIn = 999;
+    const { cat } = game.snapshot;
+    game.snapshot.obstacles.push({
+      id: 9998,
+      kind: 'box',
+      x: cat.x - 100,
+      y: cat.y - 120,
+      baseY: cat.y - 120,
+      width: 44,
+      height: 38,
+      phase: 0,
+      passed: false,
+      defeated: false,
+      clearance,
+    });
+    return game;
+  };
+
+  const closeGame = createGame(5);
+  const closeEvents = closeGame.update(1 / 60);
+  const nearMiss = closeEvents.find((event) => event.type === 'nearMiss');
+  assert.equal(nearMiss.value, 30);
+
+  const farGame = createGame(50);
+  const farEvents = farGame.update(1 / 60);
+  assert.equal(farEvents.some((event) => event.type === 'nearMiss'), false);
 });

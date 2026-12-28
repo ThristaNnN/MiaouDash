@@ -308,6 +308,10 @@ h2 {
   font-size: 12px;
 }
 
+.orientation-hint {
+  display: none;
+}
+
 .home-button {
   margin-top: 12px;
 }
@@ -527,6 +531,13 @@ h2 {
   #start-screen {
     padding-top: max(48px, 10dvh);
     place-items: start center;
+  }
+
+  #start-screen .orientation-hint {
+    display: block;
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 700;
   }
 }
 

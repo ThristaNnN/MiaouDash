@@ -34,6 +34,9 @@ export class SoundManager {
       this.tone(340, 170, 0.1, 'triangle', 0.035);
     } else if (type === 'fish') {
       this.tone(720, 980, 0.09, 'sine', 0.04);
+    } else if (type === 'nearMiss') {
+      this.tone(760, 1120, 0.08, 'sine', 0.035);
+      this.tone(980, 1320, 0.09, 'sine', 0.03, 0.07);
     } else if (type === 'combo') {
       this.tone(520, 760, 0.12, 'triangle', 0.04);
     } else if (type === 'turbo') {

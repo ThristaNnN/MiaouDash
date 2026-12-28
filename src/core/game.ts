@@ -1,6 +1,14 @@
 export type GamePhase = 'ready' | 'running' | 'gameover';
 export type ObstacleKind = 'box' | 'double' | 'chimney' | 'bird' | 'laundry';
-export type GameEventType = 'jump' | 'dive' | 'fish' | 'combo' | 'turbo' | 'smash' | 'crash';
+export type GameEventType =
+  | 'jump'
+  | 'dive'
+  | 'fish'
+  | 'combo'
+  | 'nearMiss'
+  | 'turbo'
+  | 'smash'
+  | 'crash';
 
 export interface Viewport {
   width: number;
@@ -31,6 +39,7 @@ export interface Obstacle {
   phase: number;
   passed: boolean;
   defeated: boolean;
+  clearance?: number;
 }
 
 export interface Fish {
@@ -76,7 +85,7 @@ const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(Math.max(value, minimum), maximum);
 
 const scaleFor = (viewport: Viewport) =>
-  clamp(Math.min(viewport.width / 700, viewport.height / 400), 0.72, 1.25);
+  clamp(Math.min(viewport.width / 700, viewport.height / 400), 0.82, 1.25);
 
 export const groundFor = (viewport: Viewport) =>
   viewport.height * (viewport.width < 600 && viewport.height > viewport.width ? 0.8 : 0.78);
@@ -401,6 +410,10 @@ export class GameEngine {
   private updateObstacles(dt: number, events: GameEvent[]): boolean {
     const scale = scaleFor(this.state.viewport);
     const cat = this.state.cat;
+    const catLeft = cat.x - cat.width * 0.32;
+    const catRight = cat.x + cat.width * 0.34;
+    const catTop = cat.y - cat.height * 0.4;
+    const catBottom = cat.y + cat.height * 0.44;
 
     for (const obstacle of this.state.obstacles) {
       obstacle.x -= this.state.speed * dt;
@@ -421,10 +434,25 @@ export class GameEngine {
         return true;
       }
 
+      if (catRight > obstacle.x && catLeft < obstacle.x + obstacle.width) {
+        const verticalGap = Math.max(
+          obstacle.y - catBottom,
+          catTop - (obstacle.y + obstacle.height),
+          0,
+        );
+        obstacle.clearance = Math.min(obstacle.clearance ?? Infinity, verticalGap);
+      }
+
       if (!obstacle.passed && obstacle.x + obstacle.width < cat.x - cat.width * 0.4) {
         obstacle.passed = true;
         this.registerCombo(events, obstacle.x, obstacle.y);
         this.state.score += 20 * this.state.combo;
+
+        if ((obstacle.clearance ?? Infinity) <= 10 * scale) {
+          const bonus = 30 * this.state.combo;
+          this.state.score += bonus;
+          events.push(this.event('nearMiss', cat.x + 30, cat.y - cat.height, bonus));
+        }
       }
     }
 

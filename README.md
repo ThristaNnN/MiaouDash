@@ -14,7 +14,8 @@ Collecter les poissons remplit la jauge Turbo. Pendant le Turbo Miaou, Momo atti
 ## Fonctionnalités du prototype
 
 - Cinq familles d’obstacles et difficulté progressive.
-- Poissons, combos, particules et Turbo Miaou.
+- Poissons, combos, bonus de frôlement, particules et Turbo Miaou.
+- Tutoriel contextuel qui suit le geste en cours.
 - Sons générés avec Web Audio et vibrations sur appareils compatibles.
 - Pause automatique lorsque la page perd le focus.
 - Mode animations réduites.
